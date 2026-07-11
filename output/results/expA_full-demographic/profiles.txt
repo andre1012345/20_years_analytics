@@ -1,0 +1,60 @@
+============================================================	
+CLUSTER 1	
+  casi totali (Sigma Count) : 1213503	
+  profili assegnati         : 93401	
+  tumori principali (per numero di casi):	
+      Breast                                     350668  (28.9%)	
+      Digestive System                           198339  (16.3%)	
+      Respiratory System                         161785  (13.3%)	
+      Female Genital System                      133741  (11.0%)	
+      Skin excluding Basal and Squamous           59679  ( 4.9%)	
+============================================================	
+CLUSTER 2	
+  casi totali (Sigma Count) : 6214367	
+  profili assegnati         : 115683	
+  tumori principali (per numero di casi):	
+      Breast                                    2032402  (32.7%)	
+      Digestive System                           915443  (14.7%)	
+      Female Genital System                      696282  (11.2%)	
+      Respiratory System                         615453  ( 9.9%)	
+      Skin excluding Basal and Squamous          368641  ( 5.9%)	
+============================================================	
+CLUSTER 3	
+  casi totali (Sigma Count) : 3338261	
+  profili assegnati         : 99683	
+  tumori principali (per numero di casi):	
+      Male Genital System                        957671  (28.7%)	
+      Digestive System                           642539  (19.2%)	
+      Respiratory System                         469249  (14.1%)	
+      Urinary System                             328122  ( 9.8%)	
+      Skin excluding Basal and Squamous          233225  ( 7.0%)	
+============================================================	
+CLUSTER 5	
+  casi totali (Sigma Count) : 1767659	
+  profili assegnati         : 116777	
+  tumori principali (per numero di casi):	
+      Male Genital System                        430181  (24.3%)	
+      Digestive System                           330071  (18.7%)	
+      Respiratory System                         286612  (16.2%)	
+      Urinary System                             189866  (10.7%)	
+      Skin excluding Basal and Squamous          146747  ( 8.3%)	
+============================================================	
+CLUSTER 6	
+  casi totali (Sigma Count) : 4119631	
+  profili assegnati         : 87504	
+  tumori principali (per numero di casi):	
+      Male Genital System                       1033118  (25.1%)	
+      Digestive System                           783536  (19.0%)	
+      Respiratory System                         441959  (10.7%)	
+      Urinary System                             426962  (10.4%)	
+      Skin excluding Basal and Squamous          415480  (10.1%)	
+============================================================	
+CLUSTER 7	
+  casi totali (Sigma Count) : 2139740	
+  profili assegnati         : 95699	
+  tumori principali (per numero di casi):	
+      Breast                                     642251  (30.0%)	
+      Digestive System                           314336  (14.7%)	
+      Female Genital System                      240760  (11.3%)	
+      Respiratory System                         237292  (11.1%)	
+      Skin excluding Basal and Squamous          139432  ( 6.5%)	

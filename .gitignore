@@ -1,0 +1,38 @@
+# === Dati grezzi e pesanti (MAI nella repo) ===
+data/raw.csv
+data/*.csv
+*.csv
+# se vuoi tenere raw.dic (piccolo, config SEER) commenta la riga sotto
+# data/raw.dic
+
+# === Output della pipeline (rigenerabili, spesso grossi) ===
+output/eda/
+output/*.txt
+# i risultati finali dei profili li teniamo (piccoli): NON ignorarli
+!output/results/**
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyc
+.Python
+*.egg-info/
+.venv/
+venv/
+env/
+
+# === Sistema operativo ===
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# === Editor / IDE ===
+.vscode/
+.idea/
+*.swp
+*~
+
+# === Log e temporanei ===
+*.log
+*.tmp
+tmp/

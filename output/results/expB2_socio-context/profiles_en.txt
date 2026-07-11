@@ -1,0 +1,104 @@
+======================================================================	
+CLUSTER 0	
+  PROFILE: mean income $85-90k | area: non-metro, adjacent to a metro area | mean age 40-44 yrs | mean year 2014	
+  LOAD   : 135939 cases  (31506 demographic profiles)	
+  GENDER (by cases): 43.9% male (59743)  /  56.1% female (76196)	
+  CANCER SITES (% of cluster):	
+      Breast                                  19.4%	
+      Digestive System                        14.1%	
+      Skin excluding Basal and Squamous       10.8%	
+      Male Genital System                      9.3%	
+      Respiratory System                       7.8%	
+  dominant (male)  : Male Genital System	
+  dominant (female): Breast	
+======================================================================	
+CLUSTER 1	
+  PROFILE: mean income $55-60k | area: non-metro, adjacent to a metro area | mean age 60-64 yrs | mean year 2016	
+  LOAD   : 1362965 cases  (87842 demographic profiles)	
+  GENDER (by cases): 52.4% male (714040)  /  47.6% female (648925)	
+  CANCER SITES (% of cluster):	
+      Digestive System                        17.2%	
+      Respiratory System                      15.0%	
+      Breast                                  13.4%	
+      Male Genital System                     12.0%	
+      Urinary System                           8.1%	
+  dominant (male)  : Male Genital System	
+  dominant (female): Breast	
+======================================================================	
+CLUSTER 2	
+  PROFILE: mean income $75-80k | area: metro area >=1M pop. | mean age 70-74 yrs | mean year 2015	
+  LOAD   : 7395812 cases  (88528 demographic profiles)	
+  GENDER (by cases): 50.6% male (3740670)  /  49.4% female (3655142)	
+  CANCER SITES (% of cluster):	
+      Digestive System                        18.0%	
+      Breast                                  14.9%	
+      Male Genital System                     13.3%	
+      Respiratory System                      12.7%	
+      Urinary System                           7.9%	
+  dominant (male)  : Male Genital System	
+  dominant (female): Breast	
+======================================================================	
+CLUSTER 3	
+  PROFILE: mean income $60-65k | area: metro area <250k pop. | mean age 75-79 yrs | mean year 2005	
+  LOAD   : 1615453 cases  (81970 demographic profiles)	
+  GENDER (by cases): 54.0% male (871908)  /  46.0% female (743545)	
+  CANCER SITES (% of cluster):	
+      Digestive System                        19.2%	
+      Respiratory System                      16.9%	
+      Male Genital System                     15.4%	
+      Breast                                  12.5%	
+      Urinary System                           8.2%	
+  dominant (male)  : Male Genital System	
+  dominant (female): Breast	
+======================================================================	
+CLUSTER 4	
+  PROFILE: mean income $85-90k | area: metro area >=1M pop. | mean age 45-49 yrs | mean year 2006	
+  LOAD   : 4833460 cases  (113091 demographic profiles)	
+  GENDER (by cases): 47.2% male (2282826)  /  52.8% female (2550634)	
+  CANCER SITES (% of cluster):	
+      Breast                                  19.1%	
+      Digestive System                        16.3%	
+      Male Genital System                     13.5%	
+      Respiratory System                      10.7%	
+      Skin excluding Basal and Squamous        6.7%	
+  dominant (male)  : Male Genital System	
+  dominant (female): Breast	
+======================================================================	
+CLUSTER 5	
+  PROFILE: mean income $70-75k | area: metro area 250k-1M pop. | mean age 20-24 yrs | mean year 2016	
+  LOAD   : 907478 cases  (82172 demographic profiles)	
+  GENDER (by cases): 37.9% male (344099)  /  62.1% female (563379)	
+  CANCER SITES (% of cluster):	
+      Breast                                  16.5%	
+      Endocrine System                        15.1%	
+      Digestive System                        10.7%	
+      Brain and Other Nervous System           8.7%	
+      Skin excluding Basal and Squamous        8.0%	
+  dominant (male)  : Digestive System	
+  dominant (female): Breast	
+======================================================================	
+CLUSTER 6	
+  PROFILE: mean income $80-85k | area: metro area <250k pop. | mean age 60-64 yrs | mean year 2021	
+  LOAD   : 2134838 cases  (63543 demographic profiles)	
+  GENDER (by cases): 48.3% male (1030695)  /  51.7% female (1104143)	
+  CANCER SITES (% of cluster):	
+      Breast                                  18.1%	
+      Digestive System                        16.2%	
+      Male Genital System                     12.9%	
+      Respiratory System                       9.5%	
+      Skin excluding Basal and Squamous        9.2%	
+  dominant (male)  : Male Genital System	
+  dominant (female): Breast	
+======================================================================	
+CLUSTER 7	
+  PROFILE: mean income $60-65k | area: non-metro, adjacent to a metro area | mean age 30-34 yrs | mean year 2005	
+  LOAD   : 407216 cases  (60095 demographic profiles)	
+  GENDER (by cases): 44.6% male (181570)  /  55.4% female (225646)	
+  CANCER SITES (% of cluster):	
+      Breast                                  18.1%	
+      Digestive System                        13.8%	
+      Respiratory System                      10.5%	
+      Male Genital System                      9.1%	
+      Female Genital System                    8.3%	
+  dominant (male)  : Male Genital System	
+  dominant (female): Breast	

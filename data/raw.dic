@@ -1,0 +1,35 @@
+[System]
+Output filename=C:\Users\Utente\Documents\raw.csv
+Database name=Incidence - SEER Research Limited-Field Data, 21 Registries, Nov 2025 Sub (2000-2023) - Linked To County Attributes - Time Dependent (1990-2024) Income/Rurality, 1969-2024 Counties
+
+[Session Options]
+Type=Frequency
+RatesAsCasesPer=100000
+
+[Export Options]
+GZipped=false
+Variable format=quotedlabels
+File format=DOS/Windows
+Field delimiter=comma
+Missing character=space
+Fields with delimiter in quotes=false
+Remove thousands separators=true
+Flags included=true
+Variable names included=true
+Column Variables as Stats=false
+
+[Variables]
+Var1Name=Site recode ICD-O-3/WHO 2008
+Var1Dimension=Page
+Var2Name=Year of diagnosis
+Var2Dimension=Row
+Var3Name=Median household income inflation adj to 2024
+Var3Dimension=Column
+Var4Name=Rural-Urban Continuum Code
+Var4Dimension=Column
+Var5Name=Age recode with <1 year olds and 90+
+Var5Dimension=Column
+Var6Name=Sex
+Var6Dimension=Column
+Var7Name=Count
+

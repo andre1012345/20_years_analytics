@@ -1,0 +1,71 @@
+# 1 master + 3 workers, same locally-built image, on one bridge network.
+# NamedVolumes persist HDFS data across `compose up/down` so you don't re-load.
+#
+#   docker compose up -d          # start (data survives restarts now)
+#   docker exec -it master bash
+#   docker compose down           # stops; volumes (and HDFS) PERSIST
+#   docker compose down -v        # only THIS also wipes the volumes/HDFS
+#
+# `name: big_data` below is load-bearing: Compose prefixes named volumes with
+# the project name, and the existing HDFS volumes (already holding raw.csv +
+# pipeline output) were created as big_data_master-data etc. when this file
+# lived at the repo root. Pin the name so moving this file into docker/
+# doesn't make Compose infer "docker" as the project name and spin up fresh,
+# empty volumes instead of reattaching to that data.
+name: big_data
+
+services:
+  master:
+    build: .
+    image: mahout09-hadoop:latest
+    container_name: master
+    hostname: master
+    command: ["master"]
+    depends_on: [worker1, worker2, worker3]
+    ports:
+      - "19870:50070"
+      - "19030:50030"
+      - "19000:9000"
+    volumes:
+      - master-data:/opt/hadoop-data
+    networks: [hadoop-net]
+
+  worker1:
+    build: .
+    image: mahout09-hadoop:latest
+    container_name: worker1
+    hostname: worker1
+    command: ["worker"]
+    volumes:
+      - worker1-data:/opt/hadoop-data
+    networks: [hadoop-net]
+
+  worker2:
+    build: .
+    image: mahout09-hadoop:latest
+    container_name: worker2
+    hostname: worker2
+    command: ["worker"]
+    volumes:
+      - worker2-data:/opt/hadoop-data
+    networks: [hadoop-net]
+
+  worker3:
+    build: .
+    image: mahout09-hadoop:latest
+    container_name: worker3
+    hostname: worker3
+    command: ["worker"]
+    volumes:
+      - worker3-data:/opt/hadoop-data
+    networks: [hadoop-net]
+
+networks:
+  hadoop-net:
+    driver: bridge
+
+volumes:
+  master-data:
+  worker1-data:
+  worker2-data:
+  worker3-data:

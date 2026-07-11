@@ -1,0 +1,104 @@
+======================================================================	
+CLUSTER 0	
+  PROFILO: reddito medio $85-90k | area: contee non-metro adiacenti a un'area metro | eta' media 40-44 anni | anno medio 2014	
+  CARICO : 135939 casi  (31506 profili demografici)	
+  GENERE (sui casi): 43.9% maschi (59743)  /  56.1% femmine (76196)	
+  TUMORI (% sul cluster):	
+      Breast                                  19.4%	
+      Digestive System                        14.1%	
+      Skin excluding Basal and Squamous       10.8%	
+      Male Genital System                      9.3%	
+      Respiratory System                       7.8%	
+  dominante maschi : Male Genital System	
+  dominante femmine: Breast	
+======================================================================	
+CLUSTER 1	
+  PROFILO: reddito medio $55-60k | area: contee non-metro adiacenti a un'area metro | eta' media 60-64 anni | anno medio 2016	
+  CARICO : 1362965 casi  (87842 profili demografici)	
+  GENERE (sui casi): 52.4% maschi (714040)  /  47.6% femmine (648925)	
+  TUMORI (% sul cluster):	
+      Digestive System                        17.2%	
+      Respiratory System                      15.0%	
+      Breast                                  13.4%	
+      Male Genital System                     12.0%	
+      Urinary System                           8.1%	
+  dominante maschi : Male Genital System	
+  dominante femmine: Breast	
+======================================================================	
+CLUSTER 2	
+  PROFILO: reddito medio $75-80k | area: aree metro >=1 milione ab. | eta' media 70-74 anni | anno medio 2015	
+  CARICO : 7395812 casi  (88528 profili demografici)	
+  GENERE (sui casi): 50.6% maschi (3740670)  /  49.4% femmine (3655142)	
+  TUMORI (% sul cluster):	
+      Digestive System                        18.0%	
+      Breast                                  14.9%	
+      Male Genital System                     13.3%	
+      Respiratory System                      12.7%	
+      Urinary System                           7.9%	
+  dominante maschi : Male Genital System	
+  dominante femmine: Breast	
+======================================================================	
+CLUSTER 3	
+  PROFILO: reddito medio $60-65k | area: aree metro <250k ab. | eta' media 75-79 anni | anno medio 2005	
+  CARICO : 1615453 casi  (81970 profili demografici)	
+  GENERE (sui casi): 54.0% maschi (871908)  /  46.0% femmine (743545)	
+  TUMORI (% sul cluster):	
+      Digestive System                        19.2%	
+      Respiratory System                      16.9%	
+      Male Genital System                     15.4%	
+      Breast                                  12.5%	
+      Urinary System                           8.2%	
+  dominante maschi : Male Genital System	
+  dominante femmine: Breast	
+======================================================================	
+CLUSTER 4	
+  PROFILO: reddito medio $85-90k | area: aree metro >=1 milione ab. | eta' media 45-49 anni | anno medio 2006	
+  CARICO : 4833460 casi  (113091 profili demografici)	
+  GENERE (sui casi): 47.2% maschi (2282826)  /  52.8% femmine (2550634)	
+  TUMORI (% sul cluster):	
+      Breast                                  19.1%	
+      Digestive System                        16.3%	
+      Male Genital System                     13.5%	
+      Respiratory System                      10.7%	
+      Skin excluding Basal and Squamous        6.7%	
+  dominante maschi : Male Genital System	
+  dominante femmine: Breast	
+======================================================================	
+CLUSTER 5	
+  PROFILO: reddito medio $70-75k | area: aree metro 250k-1M ab. | eta' media 20-24 anni | anno medio 2016	
+  CARICO : 907478 casi  (82172 profili demografici)	
+  GENERE (sui casi): 37.9% maschi (344099)  /  62.1% femmine (563379)	
+  TUMORI (% sul cluster):	
+      Breast                                  16.5%	
+      Endocrine System                        15.1%	
+      Digestive System                        10.7%	
+      Brain and Other Nervous System           8.7%	
+      Skin excluding Basal and Squamous        8.0%	
+  dominante maschi : Digestive System	
+  dominante femmine: Breast	
+======================================================================	
+CLUSTER 6	
+  PROFILO: reddito medio $80-85k | area: aree metro <250k ab. | eta' media 60-64 anni | anno medio 2021	
+  CARICO : 2134838 casi  (63543 profili demografici)	
+  GENERE (sui casi): 48.3% maschi (1030695)  /  51.7% femmine (1104143)	
+  TUMORI (% sul cluster):	
+      Breast                                  18.1%	
+      Digestive System                        16.2%	
+      Male Genital System                     12.9%	
+      Respiratory System                       9.5%	
+      Skin excluding Basal and Squamous        9.2%	
+  dominante maschi : Male Genital System	
+  dominante femmine: Breast	
+======================================================================	
+CLUSTER 7	
+  PROFILO: reddito medio $60-65k | area: contee non-metro adiacenti a un'area metro | eta' media 30-34 anni | anno medio 2005	
+  CARICO : 407216 casi  (60095 profili demografici)	
+  GENERE (sui casi): 44.6% maschi (181570)  /  55.4% femmine (225646)	
+  TUMORI (% sul cluster):	
+      Breast                                  18.1%	
+      Digestive System                        13.8%	
+      Respiratory System                      10.5%	
+      Male Genital System                      9.1%	
+      Female Genital System                    8.3%	
+  dominante maschi : Male Genital System	
+  dominante femmine: Breast	
