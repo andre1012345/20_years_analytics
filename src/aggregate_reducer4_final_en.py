@@ -17,18 +17,34 @@ sex: 0 = Male, 1 = Female
 """
 
 import sys
+import os
+import re
 
-# --- Final K-Means B2 centroids (clusters-2-final): [income, rural, age, year] ---
-CENTROIDS = {
-    "0": [0.694, 0.696, 0.487, 0.587],
-    "1": [0.275, 0.837, 0.679, 0.717],
-    "2": [0.530, 0.091, 0.802, 0.645],
-    "3": [0.360, 0.615, 0.829, 0.225],
-    "4": [0.689, 0.103, 0.527, 0.257],
-    "5": [0.479, 0.199, 0.283, 0.704],
-    "6": [0.569, 0.416, 0.688, 0.892],
-    "7": [0.321, 0.756, 0.389, 0.226],
-}
+# Centroids are NOT hard-coded: they are loaded at startup from a text file
+# 'centroids.txt' produced by Mahout's clusterdump, so the reducer works for
+# ANY K-Means run (same file/format used by the mapper).
+#
+# Expected line format in centroids.txt (clusterdump output), e.g.:
+#     VL-0{n=118310 c=[0.287, 0.794, 0.618, 0.266] r=[...]}
+CENTROIDS_FILE = "centroids.txt"
+
+_LINE_RE = re.compile(r'VL-(\d+)\{[^}]*?c=\[([^\]]+)\]')
+
+CENTROIDS = {}
+
+
+def load_centroids(path):
+    """Parse clusterdump output into {cluster_id_str: [c0,c1,c2,c3]}."""
+    centroids = {}
+    with open(path) as f:
+        for line in f:
+            m = _LINE_RE.search(line)
+            if not m:
+                continue
+            cid = m.group(1)
+            coords = [float(x) for x in m.group(2).split(",")]
+            centroids[cid] = coords
+    return centroids
 
 # --- Inverse maps (index -> real label) ---
 INCOME_BANDS = [
@@ -96,6 +112,15 @@ def flush(cid, tot, n_prof, mcase, fcase, site_all, site_m, site_f):
 
 
 def main():
+    global CENTROIDS
+    if not os.path.exists(CENTROIDS_FILE):
+        sys.stderr.write("ERROR: {} not found in task dir\n".format(CENTROIDS_FILE))
+        sys.exit(1)
+    CENTROIDS = load_centroids(CENTROIDS_FILE)
+    if not CENTROIDS:
+        sys.stderr.write("ERROR: no centroids parsed from {}\n".format(CENTROIDS_FILE))
+        sys.exit(1)
+
     cur = None
     tot = n_prof = mcase = fcase = 0
     site_all = {}

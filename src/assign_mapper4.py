@@ -1,21 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Job finale B2 - MAPPER: ri-assegnazione ai cluster socio-contestuali (4 dim).
+Final job B2 - MAPPER: re-assignment to the socio-contextual clusters (4 dim).
 
-Legge /seer/clean (25 val), ricostruisce il vettore 4-dim normalizzato
-[income, rural, age, year], lo assegna al centroide K-Means piu' vicino
-(Manhattan), ed emette per l'arricchimento:
+Reads /seer/clean (25 values), rebuilds the normalized 4-dim vector
+[income, rural, age, year], assigns it to the nearest K-Means centroid
+(Manhattan), and emits for the enrichment step:
     cluster_id <TAB> sex <TAB> site_name <TAB> count
 
-Il reducer aggreghera' per cluster: casi totali, composizione per SESSO
-(-> "e' un problema di genere?"), tumori dominanti.
+Centroids are NOT hard-coded: they are loaded at startup from a text file
+'centroids.txt' produced by Mahout's clusterdump, so the mapper works for
+ANY K-Means run. The file is shipped to the job with -file centroids.txt and
+is therefore available in the task working directory.
 
-Centroidi finali K-Means B2 (clusters-2-final), tutti con n>0.
+Expected line format in centroids.txt (clusterdump output), e.g.:
+    VL-0{n=118310 c=[0.287, 0.794, 0.618, 0.266] r=[...]}
 """
 
 import sys
 import os
+import re
 
 SITE_WHITELIST = [
     "Oral Cavity and Pharynx", "Digestive System", "Respiratory System",
@@ -32,17 +36,24 @@ RURAL_MAX = 4.0
 AGE_MAX = 19.0
 YEAR_MAX = 23.0
 
-# Centroidi finali a 4 dim: (cluster_id, [income, rural, age, year])
-CENTROIDS = [
-    (0, [0.694, 0.696, 0.487, 0.587]),
-    (1, [0.275, 0.837, 0.679, 0.717]),
-    (2, [0.530, 0.091, 0.802, 0.645]),
-    (3, [0.360, 0.615, 0.829, 0.225]),
-    (4, [0.689, 0.103, 0.527, 0.257]),
-    (5, [0.479, 0.199, 0.283, 0.704]),
-    (6, [0.569, 0.416, 0.688, 0.892]),
-    (7, [0.321, 0.756, 0.389, 0.226]),
-]
+CENTROIDS_FILE = "centroids.txt"
+
+# Matches lines like:  VL-0{n=... c=[0.287, 0.794, 0.618, 0.266] r=[...]}
+_LINE_RE = re.compile(r'VL-(\d+)\{[^}]*?c=\[([^\]]+)\]')
+
+
+def load_centroids(path):
+    """Parse clusterdump output into [(cluster_id, [c0,c1,c2,c3]), ...]."""
+    centroids = []
+    with open(path) as f:
+        for line in f:
+            m = _LINE_RE.search(line)
+            if not m:
+                continue
+            cid = int(m.group(1))
+            coords = [float(x) for x in m.group(2).split(",")]
+            centroids.append((cid, coords))
+    return centroids
 
 
 def manhattan(a, b):
@@ -50,6 +61,15 @@ def manhattan(a, b):
 
 
 def main():
+    # Load centroids once, from the file shipped with the job.
+    if not os.path.exists(CENTROIDS_FILE):
+        sys.stderr.write("ERROR: {} not found in task dir\n".format(CENTROIDS_FILE))
+        sys.exit(1)
+    centroids = load_centroids(CENTROIDS_FILE)
+    if not centroids:
+        sys.stderr.write("ERROR: no centroids parsed from {}\n".format(CENTROIDS_FILE))
+        sys.exit(1)
+
     for line in sys.stdin:
         line = line.rstrip("\n").rstrip("\r")
         if not line:
@@ -83,7 +103,7 @@ def main():
 
         best_id = None
         best_d = None
-        for cid, c in CENTROIDS:
+        for cid, c in centroids:
             d = manhattan(vec, c)
             if best_d is None or d < best_d:
                 best_d = d
