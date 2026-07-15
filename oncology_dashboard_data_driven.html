@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oncology Population Profiles — data-driven dashboard</title>
+<style>
+  :root{
+    --bg:#faf9f7; --card:#ffffff; --soft:#f1efe8;
+    --ink:#1a1a19; --ink2:#52514e; --ink3:#898781;
+    --border:#e1e0d9; --pink:#e87ba4; --blue:#2a78d6; --green:#1baf7a; --accent:#c0562f;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6; padding:32px 20px;}
+  .wrap{max-width:1080px; margin:0 auto;}
+  h1{font-size:24px; font-weight:600; margin:0 0 4px;}
+  h2{font-size:17px; font-weight:600; margin:0 0 4px;}
+  .sub{font-size:13px; color:var(--ink2); margin:0 0 14px;}
+  .lead{font-size:14px; color:var(--ink2); margin:0 0 24px; max-width:780px;}
+
+  .loader{background:var(--card); border:1px dashed var(--border); border-radius:12px;
+    padding:26px; text-align:center; margin-bottom:28px; transition:border-color .15s;}
+  .loader.drag{border-color:var(--blue); background:#f3f8ff;}
+  .loader h3{margin:0 0 6px; font-size:15px; font-weight:600;}
+  .loader p{margin:0 0 14px; font-size:13px; color:var(--ink2);}
+  .btn{display:inline-block; background:var(--ink); color:#fff; border:none; border-radius:8px;
+    padding:9px 18px; font-size:13px; cursor:pointer;}
+  .btn:hover{opacity:.9;}
+  .fname{margin-top:10px; font-size:12px; color:var(--green);}
+
+  .provenance{background:var(--soft); border-radius:8px; padding:12px 14px; margin-bottom:28px;
+    font-size:12px; color:var(--ink2); line-height:1.7;}
+  .provenance code{background:#fff; border:0.5px solid var(--border); border-radius:4px; padding:1px 5px; font-size:11px;}
+
+  .legend{display:flex; flex-wrap:wrap; gap:16px; margin-bottom:8px; font-size:12px; color:var(--ink2);}
+  .legend span{display:flex; align-items:center; gap:5px;}
+  .sw{width:11px; height:11px; border-radius:2px; display:inline-block;}
+  .chartbox{position:relative; width:100%; height:320px; margin-bottom:40px;
+    background:var(--card); border:0.5px solid var(--border); border-radius:12px; padding:16px;}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px;}
+  .card{background:var(--card); border:0.5px solid var(--border); border-radius:12px; padding:16px 18px;}
+  .chead{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;}
+  .cid{font-size:15px; font-weight:600;}
+  .cases{font-size:12px; color:var(--ink2);}
+  .prof{font-size:12px; color:var(--ink2); line-height:1.6; margin-bottom:14px;}
+  .gender{display:flex; align-items:center; gap:14px; margin-bottom:14px;}
+  .donut{flex:0 0 64px; width:64px; height:64px; border-radius:50%;}
+  .glab{font-size:12px; line-height:1.7;}
+  .tlabel{font-size:11px; color:var(--ink3); margin-bottom:6px;}
+  .trow{display:flex; align-items:center; gap:8px; margin-bottom:5px;}
+  .tname{flex:0 0 130px; font-size:12px; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .ttrack{flex:1; height:14px; background:var(--soft); border-radius:3px; overflow:hidden;}
+  .tfill{display:block; height:100%; background:var(--green); border-radius:3px;}
+  .tpct{flex:0 0 40px; text-align:right; font-size:12px;}
+
+  details{margin-top:34px; background:var(--card); border:0.5px solid var(--border); border-radius:10px; padding:12px 16px;}
+  summary{cursor:pointer; font-size:13px; font-weight:600; color:var(--ink);}
+  pre{white-space:pre-wrap; font-size:11px; color:var(--ink2); background:var(--soft);
+    border-radius:6px; padding:12px; margin-top:12px; overflow-x:auto; max-height:340px; overflow-y:auto;}
+  #dash{display:none;}
+  footer{margin-top:36px; font-size:12px; color:var(--ink3); border-top:0.5px solid var(--border); padding-top:14px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Oncology population profiles</h1>
+  <p class="lead">This dashboard contains <strong>no embedded numbers</strong>. It parses and visualizes the raw output file produced by the MapReduce job on the Hadoop cluster. Load the file to render the results; the raw text is shown at the bottom so every figure can be traced back to its source.</p>
+
+  <div class="provenance">
+    <strong>Provenance.</strong> The file below is the direct output of:
+    <code>hadoop jar hadoop-streaming.jar -input /seer/clean -mapper assign_mapper4.py -reducer aggregate_reducer4_final_en.py -output /seer/profiles-B2</code>,
+    read from HDFS with <code>hadoop dfs -cat /seer/profiles-B2/part-00000</code>. Replacing the file re-renders the charts — the visuals cannot diverge from the data.
+  </div>
+
+  <div class="loader" id="loader">
+    <h3>Load the job output file</h3>
+    <p>Drag <code>profiles_B2_en.txt</code> here, or choose it.</p>
+    <input type="file" id="file" accept=".txt" style="display:none">
+    <button class="btn" onclick="document.getElementById('file').click()">Choose file</button>
+    <div class="fname" id="fname"></div>
+  </div>
+
+  <div id="dash">
+    <h2>Gender imbalance by age</h2>
+    <p class="sub">Clusters ordered by mean age (parsed from the file). The female share shrinks as age increases.</p>
+    <div class="legend">
+      <span><span class="sw" style="background:#e87ba4;"></span>female</span>
+      <span><span class="sw" style="background:#2a78d6;"></span>male</span>
+    </div>
+    <div class="chartbox"><canvas id="genderAge"></canvas></div>
+
+    <h2>Profile cards</h2>
+    <p class="sub">One card per cluster, built entirely from the loaded file.</p>
+    <div class="cards" id="cards"></div>
+
+    <details>
+      <summary>View the raw source file (the exact HDFS output)</summary>
+      <pre id="raw"></pre>
+    </details>
+  </div>
+
+  <footer>Source data: SEER Incidence, 21 registries, Nov 2025 submission (2000–2023). Cancer site labels use the original SEER ICD-O-3 recode grouping.</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const PINK='#e87ba4', BLUE='#2a78d6';
+let chart=null;
+
+function parse(text){
+  const clusters=[];
+  const blocks=text.split(/^CLUSTER\s+/m).slice(1);
+  for(const b of blocks){
+    const lines=b.split("\n");
+    const cl={id:lines[0].trim().split(/\s/)[0],tum:[]};
+    for(const line of lines){
+      let m;
+      if(m=line.match(/mean income\s+(.+?)\s*\|\s*area:\s*(.+?)\s*\|\s*mean age\s+(.+?)\s*\|\s*mean year\s+(\d+)/)){
+        cl.income=m[1].trim();cl.area=m[2].trim();cl.age=m[3].trim();cl.year=parseInt(m[4]);
+      } else if(m=line.match(/LOAD\s*:\s*(\d+)\s*cases\s*\((\d+)/)){
+        cl.casi=parseInt(m[1]);cl.nprof=parseInt(m[2]);
+      } else if(m=line.match(/([\d.]+)%\s*male\s*\((\d+)\).*?([\d.]+)%\s*female\s*\((\d+)\)/)){
+        cl.m=parseFloat(m[1]);cl.mAbs=parseInt(m[2]);cl.f=parseFloat(m[3]);cl.fAbs=parseInt(m[4]);
+      } else if(m=line.match(/^\s+(\S.*?)\s{2,}([\d.]+)%\s*$/)){
+        const name=m[1].trim();
+        if(!/dominant/i.test(name)&&!/CANCER SITES/i.test(name)) cl.tum.push([name,parseFloat(m[2])]);
+      }
+    }
+    const am=cl.age?cl.age.match(/(\d+)/):null; cl.ageN=am?parseInt(am[1]):999;
+    if(cl.casi!==undefined) clusters.push(cl);
+  }
+  return clusters;
+}
+
+const fmt=n=>n.toLocaleString('en-US');
+
+function render(text){
+  const clusters=parse(text);
+  if(!clusters.length){ alert("No clusters found in this file. Is it the reducer output?"); return; }
+  document.getElementById('dash').style.display='block';
+  document.getElementById('raw').textContent=text;
+  const ordered=[...clusters].sort((a,b)=>a.ageN-b.ageN);
+
+  if(chart) chart.destroy();
+  chart=new Chart(document.getElementById('genderAge'),{
+    type:'bar',
+    data:{labels:ordered.map(c=>'C'+c.id+' · '+c.age),
+      datasets:[
+        {label:'female',data:ordered.map(c=>c.f),backgroundColor:PINK,borderRadius:3,borderSkipped:false},
+        {label:'male',data:ordered.map(c=>c.m),backgroundColor:BLUE,borderRadius:3,borderSkipped:false}]},
+    options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',
+      scales:{x:{stacked:true,min:0,max:100,ticks:{callback:v=>v+'%',color:'#898781',font:{size:11}},grid:{color:'#e1e0d9'}},
+              y:{stacked:true,ticks:{color:'#898781',font:{size:11}},grid:{display:false}}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+ctx.raw.toFixed(1)+'%'}}}}
+  });
+
+  const wrap=document.getElementById('cards'); wrap.innerHTML='';
+  ordered.forEach(c=>{
+    const maxT=Math.max(...c.tum.map(t=>t[1]));
+    const bars=c.tum.map(t=>`<div class="trow"><span class="tname">${t[0]}</span><span class="ttrack"><span class="tfill" style="width:${(t[1]/maxT*100).toFixed(0)}%"></span></span><span class="tpct">${t[1].toFixed(1)}%</span></div>`).join('');
+    const fDeg=(c.f/100*360).toFixed(0);
+    wrap.insertAdjacentHTML('beforeend',
+      `<div class="card">
+         <div class="chead"><span class="cid">Cluster ${c.id}</span><span class="cases">${fmt(c.casi)} cases</span></div>
+         <div class="prof">age ${c.age} · ${c.income} · ${c.area} · ~${c.year}</div>
+         <div class="gender">
+           <span class="donut" style="background:conic-gradient(${PINK} 0deg ${fDeg}deg, ${BLUE} ${fDeg}deg 360deg);"></span>
+           <div class="glab">
+             <div><span class="sw" style="background:${PINK};margin-right:5px;"></span>female ${c.f.toFixed(1)}% (${fmt(c.fAbs)})</div>
+             <div><span class="sw" style="background:${BLUE};margin-right:5px;"></span>male ${c.m.toFixed(1)}% (${fmt(c.mAbs)})</div>
+           </div>
+         </div>
+         <div class="tlabel">cancer sites in cluster</div>
+         ${bars}
+       </div>`);
+  });
+}
+
+// --- file loading ---
+const fileInput=document.getElementById('file');
+const loader=document.getElementById('loader');
+const fname=document.getElementById('fname');
+function handle(file){
+  const r=new FileReader();
+  r.onload=e=>{ fname.textContent='Loaded: '+file.name; render(e.target.result); };
+  r.readAsText(file);
+}
+fileInput.addEventListener('change',e=>{ if(e.target.files[0]) handle(e.target.files[0]); });
+['dragover','dragenter'].forEach(ev=>loader.addEventListener(ev,e=>{e.preventDefault();loader.classList.add('drag');}));
+['dragleave','drop'].forEach(ev=>loader.addEventListener(ev,e=>{e.preventDefault();loader.classList.remove('drag');}));
+loader.addEventListener('drop',e=>{ if(e.dataTransfer.files[0]) handle(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>
