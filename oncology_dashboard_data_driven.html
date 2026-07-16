@@ -191,6 +191,14 @@ fileInput.addEventListener('change',e=>{ if(e.target.files[0]) handle(e.target.f
 ['dragover','dragenter'].forEach(ev=>loader.addEventListener(ev,e=>{e.preventDefault();loader.classList.add('drag');}));
 ['dragleave','drop'].forEach(ev=>loader.addEventListener(ev,e=>{e.preventDefault();loader.classList.remove('drag');}));
 loader.addEventListener('drop',e=>{ if(e.dataTransfer.files[0]) handle(e.dataTransfer.files[0]); });
+
+// --- auto-load the latest live results over HTTP; falls back to
+// manual upload/drag-drop above if the fetch fails (e.g. opened
+// directly as a file:// page instead of via the HTTP server) ---
+fetch('./profiles_B2_en.txt?_=' + Date.now(), {cache:'no-store'})
+  .then(r => { if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
+  .then(text => { fname.textContent='Loaded: profiles_B2_en.txt (auto)'; render(text); })
+  .catch(err => { console.log('Auto-fetch of profiles_B2_en.txt failed, use manual upload instead:', err); });
 </script>
 </body>
 </html>
