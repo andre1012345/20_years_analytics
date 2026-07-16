@@ -28,6 +28,7 @@ services:
       - "19000:9000"
     volumes:
       - master-data:/opt/hadoop-data
+      - ./src:/opt/scripts:ro
     networks: [hadoop-net]
 
   worker1:

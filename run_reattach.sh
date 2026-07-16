@@ -7,6 +7,7 @@
 set -e
 
 MASTER=master
+SCRIPTS=/opt/scripts
 STREAM=/opt/hadoop/contrib/streaming/hadoop-streaming-1.2.1.jar
 
 echo ">> Regenerating centroids.txt from the current K-Means run..."
@@ -22,7 +23,7 @@ docker exec $MASTER bash -c "cd /root && hadoop jar $STREAM \
   -input /seer/clean -output /seer/profiles-B2 \
   -mapper 'python3 assign_mapper4.py' \
   -reducer 'python3 aggregate_reducer4_final_en.py' \
-  -file assign_mapper4.py -file aggregate_reducer4_final_en.py -file centroids.txt"
+  -file $SCRIPTS/assign_mapper4.py -file $SCRIPTS/aggregate_reducer4_final_en.py -file centroids.txt"
 
 echo ""
 echo ">> Result table:"
