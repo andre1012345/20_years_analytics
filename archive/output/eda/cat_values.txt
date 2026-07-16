@@ -1,0 +1,50 @@
+=== colonna 3 ===
+$100,000 - $109,999
+$110,000 - $119,999
+$120,000+
+$40,000 - $44,999
+$45,000 - $49,999
+$50,000 - $54,999
+$55,000 - $59,999
+$60,000 - $64,999
+$65,000 - $69,999
+$70,000 - $74,999
+$75,000 - $79,999
+$80,000 - $84,999
+$85,000 - $89,999
+$90,000 - $94,999
+$95,000 - $99,999
+< $40,000
+Unknown/missing/no match/Not 1990-2024
+=== colonna 4 ===
+Counties in metropolitan areas ge 1 million pop
+Counties in metropolitan areas of 250,000 to 1 million pop
+Counties in metropolitan areas of lt 250 thousand pop
+Metropolitan Counties
+Nonmetropolitan Counties
+Nonmetropolitan counties adjacent to a metropolitan area
+Nonmetropolitan counties not adjacent to a metropolitan area
+Unknown/missing/no match (Alaska or Hawaii - Entire State)
+Unknown/missing/no match/Not 1990-2024
+=== colonna 5 ===
+00 years
+01-04 years
+05-09 years
+10-14 years
+15-19 years
+20-24 years
+25-29 years
+30-34 years
+35-39 years
+40-44 years
+45-49 years
+50-54 years
+55-59 years
+60-64 years
+65-69 years
+70-74 years
+75-79 years
+80-84 years
+85-89 years
+90+ years
+Unknown

@@ -1,0 +1,5 @@
+totale:            24579450
+agg_year:          983178
+agg_sex:           8193150
+agg_allsites:      240975
+count_zero:        18085219

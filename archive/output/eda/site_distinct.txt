@@ -1,0 +1,103 @@
+ 240975 Vulva
+ 240975 Vagina
+ 240975 Uterus
+ 240975 Urinary System
+ 240975 Urinary Bladder
+ 240975 Ureter
+ 240975 Transverse Colon
+ 240975 Trachea
+ 240975 Tonsil
+ 240975 Tongue
+ 240975 Thyroid
+ 240975 Testis
+ 240975 Stomach
+ 240975 Splenic Flexure
+ 240975 Soft Tissue including Heart
+ 240975 Small Intestine
+ 240975 Skin excluding Basal and Squamous
+ 240975 Sigmoid Colon
+ 240975 Salivary Gland
+ 240975 Retroperitoneum
+ 240975 Respiratory System
+ 240975 Rectum and Rectosigmoid Junction
+ 240975 Rectum
+ 240975 Rectosigmoid Junction
+ 240975 Prostate
+ 240975 Pleura
+ 240975 Peritoneum
+ 240975 Penis
+ 240975 Pancreas
+ 240975 Ovary
+ 240975 Other Urinary Organs
+ 240975 Other Oral Cavity and Pharynx
+ 240975 Other Non-Epithelial Skin
+ 240975 Other Myeloid/Monocytic Leukemia
+ 240975 Other Male Genital Organs
+ 240975 Other Lymphocytic Leukemia
+ 240975 Other Leukemia
+ 240975 Other Female Genital Organs
+ 240975 Other Endocrine including Thymus
+ 240975 Other Digestive Organs
+ 240975 Other Biliary
+ 240975 Other Acute Leukemia
+ 240975 Oropharynx
+ 240975 Oral Cavity and Pharynx
+ 240975 Nose
+ 240975 Non-Hodgkin Lymphoma
+ 240975 Nasopharynx
+ 240975 NHL - Nodal
+ 240975 NHL - Extranodal
+ 240975 Myeloma
+ 240975 Myeloid and Monocytic Leukemia
+ 240975 Miscellaneous
+ 240975 Mesothelioma
+ 240975 Melanoma of the Skin
+ 240975 Male Genital System
+ 240975 Lymphoma
+ 240975 Lymphocytic Leukemia
+ 240975 Lung and Bronchus
+ 240975 Liver and Intrahepatic Bile Duct
+ 240975 Liver
+ 240975 Lip
+ 240975 Leukemia
+ 240975 Larynx
+ 240975 Large Intestine
+ 240975 Kidney and Renal Pelvis
+ 240975 Kaposi Sarcoma
+ 240975 Intrahepatic Bile Duct
+ 240975 Hypopharynx
+ 240975 Hodgkin Lymphoma
+ 240975 Hodgkin - Nodal
+ 240975 Hodgkin - Extranodal
+ 240975 Hepatic Flexure
+ 240975 Gum and Other Mouth
+ 240975 Gallbladder
+ 240975 Floor of Mouth
+ 240975 Female Genital System
+ 240975 Eye and Orbit
+ 240975 Esophagus
+ 240975 Endocrine System
+ 240975 Digestive System
+ 240975 Descending Colon
+ 240975 Cranial Nerves Other Nervous System
+ 240975 Corpus and Uterus
+ 240975 Corpus Uteri
+ 240975 Colon excluding Rectum
+ 240975 Colon and Rectum
+ 240975 Chronic Myeloid Leukemia
+ 240975 Chronic Lymphocytic Leukemia
+ 240975 Cervix Uteri
+ 240975 Cecum
+ 240975 Breast
+ 240975 Brain and Other Nervous System
+ 240975 Brain
+ 240975 Bones and Joints
+ 240975 Ascending Colon
+ 240975 Appendix
+ 240975 Anus
+ 240975 All Sites
+ 240975 Aleukemic
+ 240975 Acute Myeloid Leukemia
+ 240975 Acute Monocytic Leukemia
+ 240975 Acute Lymphocytic Leukemia
+      1 Site recode ICD-O-3/WHO 2008

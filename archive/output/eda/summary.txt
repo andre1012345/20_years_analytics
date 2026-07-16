@@ -1,0 +1,6 @@
+righe_totali_dati: 24579450
+agg_year_2000-2023: 
+agg_sex_M_and_F: 
+agg_site_AllSites: 
+righe_count_zero: 24579450
+righe_con_Unknown: 7443450
