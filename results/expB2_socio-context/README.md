@@ -1,7 +1,7 @@
 # Esperimento B2 - Clustering socio-contestuale (sesso escluso)
 
 ## Vettore (4 dim): income, rural, age, year  (sesso, sito, count esclusi)
-## Clustering: Manhattan, Canopy t1=1.3 t2=0.75, K-Means conv. 3 iter -> 8 cluster
+## Clustering: Manhattan, Canopy t1=1.3 t2=0.75, K-Means conv. 3 iter -> numero di cluster variabile (dipende dall'esecuzione di Canopy; vedi sezione Determinism nel README principale)
 ## Riaggancio: assign_mapper4 + aggregate_reducer4_final -> profili + genere + tumori
 
 ## FINDING

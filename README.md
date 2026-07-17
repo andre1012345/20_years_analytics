@@ -62,7 +62,7 @@ The clustering vector (stage 2) is deliberately **4-dimensional: income,
 rurality, age, year** — sex, cancer site, and case count are excluded on
 purpose, so clusters reflect socio-demographic context rather than being
 dominated by sex (see `src/normalize4.py`'s docstring, and the earlier
-experiment writeup in `output/results/expB2_socio-context/README.md`). Those
+experiment writeup in `results/expB2_socio-context/README.md`). Those
 excluded fields are re-attached in stage 6 to answer questions like "what's
 the gender split in this cluster?" or "which cancer sites dominate?".
 
@@ -74,9 +74,34 @@ works against whichever K-Means run just finished.
 
 | Script | Purpose | Typical use |
 |--------|---------|-------------|
-| **`run_pipeline.sh`** | Full rebuild: all 6 stages, from `raw.csv` to `profiles-B2`. ~10 min. Cleans previous B2 outputs first (never touches `raw.csv`). Every job gets an explicit `mapred.job.name` for readable names in the JobTracker UI. | Run once after setup, or whenever `src/*.py` logic changes and you need a clean rebuild. Not meant to be run live in front of an audience. |
-| **`demo.sh`** | Live demo: re-runs **only** K-Means (stage 5) live with timing and a clean/filtered console output, dynamically detects the converged `clusters-N-final`, re-runs re-attachment (stage 6), exports the result to `./profiles_B2_en.txt`, and opens the dashboard. Backs up `/seer/kmeans-B2` first and restores it automatically if K-Means fails. Requires stages 1-4 to already exist on HDFS — if they don't, it tells you to run `run_pipeline.sh` first and exits (it will not silently rebuild the whole pipeline). | The script to run during a live presentation. |
+| **`run_pipeline.sh`** | Full rebuild: all 6 stages, from `raw.csv` to `profiles-B2`. ~10 min. Cleans previous B2 outputs first (never touches `raw.csv`). Every job gets an explicit `mapred.job.name` for readable names in the JobTracker UI. **Reuses an existing `/seer/canopy-B2` by default** instead of regenerating it (see Determinism below); pass `--regen-canopy` to force a fresh Canopy run. | Run once after setup, or whenever `src/*.py` logic changes and you need a clean rebuild. Not meant to be run live in front of an audience. |
+| **`demo.sh`** | Live demo: re-runs **only** K-Means (stage 5) live with timing and a clean/filtered console output, dynamically detects the converged `clusters-N-final`, re-runs re-attachment (stage 6), exports the result to `./dashboard/profiles_B2_en.txt`, and opens the dashboard. Backs up `/seer/kmeans-B2` first and restores it automatically if K-Means fails. Requires stages 1-4 to already exist on HDFS — if they don't, it tells you to run `run_pipeline.sh` first and exits (it will not silently rebuild the whole pipeline). | The script to run during a live presentation. |
 | `entrypoint.sh` | Docker `ENTRYPOINT`, baked into the image. Starts sshd, formats the NameNode on first boot, starts DFS/MapReduce daemons. Runs **inside** the containers, never invoked directly from the host. | Not run manually — documented here for completeness. |
+
+## Determinism
+
+Across runs, the *number* of clusters (and their profiles) could vary — traced
+down to Canopy (stage 4): it's a single-pass, order-sensitive algorithm, and its
+MapReduce job merges canopies from ~46 parallel mappers in a reduce step whose
+input order isn't guaranteed stable run to run. Confirmed by live test:
+re-running `mahout canopy` twice on the *same* `vectors-seq-B2` with the *same*
+`t1`/`t2` produced 8 clusters both times, but with different centroids each
+time — and neither matched the previously-live canopy (9 clusters). K-Means
+itself was confirmed fully deterministic (two runs against a fixed canopy
+produced byte-identical output).
+
+Fix in place: `run_pipeline.sh` no longer regenerates `/seer/canopy-B2` if it
+already exists (pass `--regen-canopy` to force it), so `demo.sh` — which never
+touches Canopy itself — always starts K-Means from the same frozen centroids. A
+recovery snapshot of the current official canopy and its input vectors is also
+kept on HDFS at `/seer/canopy-B2.frozen` and `/seer/vectors-seq-B2.frozen`; if
+`/seer/canopy-B2` is ever accidentally regenerated or corrupted, restore it with:
+
+```bash
+docker exec master hadoop dfs -rmr /seer/canopy-B2 /seer/vectors-seq-B2
+docker exec master hadoop dfs -cp /seer/canopy-B2.frozen /seer/canopy-B2
+docker exec master hadoop dfs -cp /seer/vectors-seq-B2.frozen /seer/vectors-seq-B2
+```
 
 Both `run_pipeline.sh` and `demo.sh` are self-contained (no `source`-ing of
 other scripts) and safe to re-run: HDFS outputs are overwritten, `raw.csv`
@@ -84,21 +109,23 @@ and `/seer/clean` are never touched by `demo.sh`.
 
 ## Dashboard
 
-`oncology_dashboard_data_driven.html` is a static, self-contained dashboard
-that auto-fetches `./profiles_B2_en.txt` (relative path, same directory) over
-HTTP and renders the cluster profiles as charts. If the auto-fetch fails, it
-falls back to manual drag-and-drop upload of that same file.
+`dashboard/oncology_dashboard_data_driven.html` is a static, self-contained
+dashboard that auto-fetches `./profiles_B2_en.txt` (relative path, same
+directory) over HTTP and renders the cluster profiles as charts. If the
+auto-fetch fails, it falls back to manual drag-and-drop upload of that same
+file.
 
 `demo.sh` starts a `python3 -m http.server 8000` in the repo root (reused if
 already running — checked via `/dev/tcp`, no duplicate servers) and opens the
-dashboard at `http://localhost:8000/oncology_dashboard_data_driven.html`
+dashboard at `http://localhost:8000/dashboard/oncology_dashboard_data_driven.html`
 (tries `wslview`, then `explorer.exe`, then `xdg-open`, falling back to just
 printing the URL).
 
-**Do not delete `oncology_dashboard_data_driven.html`** — it's the
+**Do not delete `dashboard/oncology_dashboard_data_driven.html`** — it's the
 application itself, not a generated artifact; nothing recreates it.
-`profiles_B2_en.txt` *is* regenerated by every `demo.sh`/`run_pipeline.sh`
-run, but deleting it will break the dashboard's auto-load until the next run.
+`dashboard/profiles_B2_en.txt` *is* regenerated by every `demo.sh` run (and
+gitignored, since it's a generated artifact, not source), but deleting it will
+break the dashboard's auto-load until the next run.
 
 ## Repo layout
 
@@ -108,9 +135,8 @@ entrypoint.sh                    container boot script (master/worker roles)
 src/                             MapReduce job scripts, bind-mounted into master:/opt/scripts
 data/                            raw.csv (gitignored, not tracked)
 run_pipeline.sh, demo.sh         host-side entry points (see above)
-oncology_dashboard_data_driven.html   the dashboard
-profiles_B2_en.txt               latest re-attachment export, consumed by the dashboard
-output/results/                  saved results from earlier experiments (e.g. expB2_socio-context), kept for reference
+dashboard/                       the dashboard HTML + its latest profiles_B2_en.txt export (gitignored)
+results/                         saved results from earlier experiments (e.g. expB2_socio-context), kept for reference
 archive/                         earlier/superseded scripts and experiments, not used by the current pipeline
 ```
 

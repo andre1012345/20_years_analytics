@@ -5,11 +5,8 @@ data/*.csv
 # se vuoi tenere raw.dic (piccolo, config SEER) commenta la riga sotto
 # data/raw.dic
 
-# === Output della pipeline (rigenerabili, spesso grossi) ===
-output/eda/
-output/*.txt
-# i risultati finali dei profili li teniamo (piccoli): NON ignorarli
-!output/results/**
+# === Output della pipeline (rigenerabile ad ogni demo.sh/run_pipeline.sh) ===
+dashboard/profiles_B2_en.txt
 
 # === Python ===
 __pycache__/

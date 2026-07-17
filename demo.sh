@@ -38,8 +38,8 @@ KMEANS_BACKUP_MADE=false
 
 REATTACH_OUT=/seer/profiles-B2
 CENTROIDS_REMOTE=/root/centroids.txt
-EXPORT_FILE="$SCRIPT_DIR/profiles_B2_en.txt"
-DASHBOARD_FILE=oncology_dashboard_data_driven.html
+EXPORT_FILE="$SCRIPT_DIR/dashboard/profiles_B2_en.txt"
+DASHBOARD_FILE=dashboard/oncology_dashboard_data_driven.html
 HTTP_PORT=8000
 
 banner() {
