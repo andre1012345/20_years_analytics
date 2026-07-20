@@ -83,13 +83,9 @@
   </div>
 
   <div id="dash">
-    <h2>Gender imbalance by age</h2>
-    <p class="sub">Clusters ordered by mean age (parsed from the file). The female share shrinks as age increases.</p>
-    <div class="legend">
-      <span><span class="sw" style="background:#e87ba4;"></span>female</span>
-      <span><span class="sw" style="background:#2a78d6;"></span>male</span>
-    </div>
-    <div class="chartbox"><canvas id="genderAge"></canvas></div>
+    <h2>Case load per cluster</h2>
+    <p class="sub">The burden concentrates in the largest metropolitan clusters.</p>
+    <div class="chartbox"><canvas id="casesByCluster"></canvas></div>
 
     <h2>Profile cards</h2>
     <p class="sub">One card per cluster, built entirely from the loaded file.</p>
@@ -106,7 +102,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-const PINK='#e87ba4', BLUE='#2a78d6';
+const PINK='#e87ba4', BLUE='#2a78d6', ACCENT='#c0562f';
 let chart=null;
 
 function parse(text){
@@ -142,18 +138,18 @@ function render(text){
   document.getElementById('dash').style.display='block';
   document.getElementById('raw').textContent=text;
   const ordered=[...clusters].sort((a,b)=>a.ageN-b.ageN);
+  const byCases=[...clusters].sort((a,b)=>b.casi-a.casi);
 
   if(chart) chart.destroy();
-  chart=new Chart(document.getElementById('genderAge'),{
+  chart=new Chart(document.getElementById('casesByCluster'),{
     type:'bar',
-    data:{labels:ordered.map(c=>'C'+c.id+' · '+c.age),
+    data:{labels:byCases.map(c=>'Cluster '+c.id+' — '+fmt(c.casi)+' cases'),
       datasets:[
-        {label:'female',data:ordered.map(c=>c.f),backgroundColor:PINK,borderRadius:3,borderSkipped:false},
-        {label:'male',data:ordered.map(c=>c.m),backgroundColor:BLUE,borderRadius:3,borderSkipped:false}]},
+        {label:'cases',data:byCases.map(c=>c.casi),backgroundColor:ACCENT,borderRadius:3,borderSkipped:false}]},
     options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',
-      scales:{x:{stacked:true,min:0,max:100,ticks:{callback:v=>v+'%',color:'#898781',font:{size:11}},grid:{color:'#e1e0d9'}},
-              y:{stacked:true,ticks:{color:'#898781',font:{size:11}},grid:{display:false}}},
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+ctx.raw.toFixed(1)+'%'}}}}
+      scales:{x:{min:0,ticks:{callback:v=>fmt(v),color:'#898781',font:{size:11}},grid:{color:'#e1e0d9'}},
+              y:{ticks:{color:'#898781',font:{size:11}},grid:{display:false}}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>fmt(ctx.raw)+' cases'}}}}
   });
 
   const wrap=document.getElementById('cards'); wrap.innerHTML='';
